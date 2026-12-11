@@ -46,9 +46,39 @@ const INITIAL_ROOMS = [
 ];
 
 const INITIAL_TICKETS = [
-  { id: "T-104", title: "AC cooling low in Room 101", category: "HVAC / Cooling", priority: "High", status: "In Progress", room: "101", createdAt: "2h ago" },
-  { id: "T-103", title: "Wi-Fi router drop on 2nd floor", category: "Network / IT", priority: "Medium", status: "Open", room: "201", createdAt: "5h ago" },
-  { id: "T-102", title: "Locker hinge loose on 102-B1", category: "Carpentry", priority: "Low", status: "Resolved", room: "102", createdAt: "1d ago" },
+  {
+    id: "#TKT-104",
+    title: "AC cooling low in Room 101",
+    roomBed: "Room 101 - Bed 101-A1",
+    category: "AC / Cooling",
+    priority: "High",
+    status: "In Progress",
+    assignedTo: "Suresh - Electrician",
+    wardenNote: "Technician inspecting compressor unit today at 4 PM.",
+    createdAt: "2h ago",
+  },
+  {
+    id: "#TKT-103",
+    title: "Wi-Fi router drop on 2nd floor",
+    roomBed: "Room 201 - Bed 201-S1",
+    category: "Wi-Fi / Network",
+    priority: "Medium",
+    status: "Open",
+    assignedTo: "Unassigned",
+    wardenNote: "",
+    createdAt: "5h ago",
+  },
+  {
+    id: "#TKT-102",
+    title: "Locker hinge loose on 102-B1",
+    roomBed: "Room 102 - Bed 102-B1",
+    category: "Furniture",
+    priority: "Low",
+    status: "Resolved",
+    assignedTo: "Housekeeping Team",
+    wardenNote: "Hinge replaced and tested.",
+    createdAt: "1d ago",
+  },
 ];
 
 export function HostelProvider({ children }) {
@@ -128,12 +158,20 @@ export function HostelProvider({ children }) {
 
   const addTicket = (ticket) => {
     const newTicket = {
-      id: `T-${Math.floor(105 + Math.random() * 890)}`,
+      id: `#TKT-${Math.floor(105 + Math.random() * 890)}`,
       status: "Open",
+      assignedTo: "Unassigned",
+      wardenNote: "",
       createdAt: "Just now",
       ...ticket,
     };
     setTickets((prev) => [newTicket, ...prev]);
+  };
+
+  const updateTicket = (ticketId, updates) => {
+    setTickets((prev) =>
+      prev.map((t) => (t.id === ticketId ? { ...t, ...updates } : t))
+    );
   };
 
   const cycleTicketStatus = (ticketId) => {
@@ -164,6 +202,7 @@ export function HostelProvider({ children }) {
     setMessRating,
     tickets,
     addTicket,
+    updateTicket,
     cycleTicketStatus,
     activeStay,
     aiDrawerOpen,
